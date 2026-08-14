@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SurePay Wallet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+
+    <div>
+        <h2>SurePay Wallet</h2>
+        <small>Digital Payment Platform</small>
+    </div>
+
+    <a href="logout.html" class="logout-btn">
+        Logout
+    </a>
+
+</nav>
+
+<div class="dashboard">
+
+    <!-- Welcome -->
+
+    <section class="welcome-card">
+
+        <div>
+
+            <span class="status-badge">
+                🟢 LIVE SYSTEM
+            </span>
+
+            <h1>
+                Welcome Back
+            </h1>
+
+            <p>
+                Secure digital payments, eWallet services,
+                automation, and government transactions.
+            </p>
+
+        </div>
+
+        <div class="ph-time-card">
+            <h4>🇵🇭 Philippine Time</h4>
+            <p id="phTime"></p>
+        </div>
+
+    </section>
+
+    <!-- Main Balance -->
+
+    <section class="balance-card">
+
+        <h3>Wallet Balance</h3>
+
+        <h1 id="balance">
+            ₱0.00
+        </h1>
+
+        <p>
+            Available Balance
+        </p>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h4>Total Transactions</h4>
+            <h2>124</h2>
+        </div>
+
+        <div class="stat-card">
+            <h4>Cash In Today</h4>
+            <h2>₱12,500</h2>
+        </div>
+
+        <div class="stat-card">
+            <h4>Payment Success</h4>
+            <h2>99.8%</h2>
+        </div>
+
+        <div class="stat-card">
+            <h4>System Status</h4>
+            <h2>Online</h2>
+        </div>
+
+    </section>
+
+    <!-- Services -->
+
+    <section>
+
+        <h2 class="section-title">
+            SurePay Services
+        </h2>
+
+        <div class="actions">
+
+            <a href="cash-in.html">
+                💰 Cash In
+            </a>
+
+            <a href="send-money.html">
+                💸 Send Money
+            </a>
+
+            <a href="transactions.html">
+                📋 Transactions
+            </a>
+
+            <a href="https://www.surepayinc.com.ph/#services"
+               target="_blank">
+                🌐 View Services
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Activity Feed -->
+
+    <section class="activity-card">
+
+        <h2>
+            Recent Payment Services
+        </h2>
+
+        <div class="activity-item">
+
+            <span>🏢 EPCS Payment</span>
+
+            <span class="success">
+                Completed
+            </span>
+
+        </div>
+
+        <div class="activity-item">
+
+            <span>🏛 LGU Real Property Tax</span>
+
+            <span class="success">
+                Completed
+            </span>
+
+        </div>
+
+        <div class="activity-item">
+
+            <span>🚗 eParking Revenue</span>
+
+            <span class="pending">
+                Active
+            </span>
+
+        </div>
+
+        <div class="activity-item">
+
+            <span>💳 Paypass Card Transaction</span>
+
+            <span class="success">
+                Completed
+            </span>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

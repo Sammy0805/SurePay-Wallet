@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash In | SurePay Wallet</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+
+    <div>
+        <h2>SurePay Wallet</h2>
+        <small>Digital Payment Platform</small>
+    </div>
+
+    <a href="dashboard.html" class="logout-btn">
+        Back
+    </a>
+
+</nav>
+
+<div class="dashboard">
+
+    <!-- HERO CARD -->
+
+    <section class="welcome-card">
+
+        <span class="status-badge">
+            💰 CASH IN SERVICES
+        </span>
+
+        <h1>
+            Add Funds to Your Wallet
+        </h1>
+
+        <p>
+            Securely add funds to your SurePay Wallet and enjoy
+            seamless digital payments, government collections,
+            eParking services, and automated transactions.
+        </p>
+
+    </section>
+
+    <!-- CASH IN CARD -->
+
+    <div class="cashin-card">
+
+        <h2>
+            Deposit Funds
+        </h2>
+
+        <p class="cashin-subtitle">
+            Enter the amount you would like to add.
+        </p>
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="₱ Enter Amount">
+
+        <div class="quick-amounts">
+
+            <button onclick="setAmount(100)">
+                ₱100
+            </button>
+
+            <button onclick="setAmount(500)">
+                ₱500
+            </button>
+
+            <button onclick="setAmount(1000)">
+                ₱1,000
+            </button>
+
+            <button onclick="setAmount(5000)">
+                ₱5,000
+            </button>
+
+        </div>
+
+        <button class="cashin-btn" onclick="cashIn()">
+            Add Funds
+        </button>
+
+    </div>
+
+    <!-- PAYMENT CHANNELS -->
+
+    <div class="services-card">
+
+        <h2>
+            Available Funding Channels
+        </h2>
+
+        <div class="service-grid">
+
+            <div class="service-item">
+                🏦 Bank Transfer
+            </div>
+
+            <div class="service-item">
+                📱 eWallet
+            </div>
+
+            <div class="service-item">
+                💳 Debit Card
+            </div>
+
+            <div class="service-item">
+                🏪 Payment Center
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function setAmount(value){
+    document.getElementById("amount").value = value;
+}
+</script>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

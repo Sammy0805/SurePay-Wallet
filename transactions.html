@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Transaction History | SurePay Wallet</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+
+    <div>
+        <h2>SurePay Wallet</h2>
+        <small>Digital Payment Platform</small>
+    </div>
+
+    <a href="dashboard.html" class="logout-btn">
+        Back
+    </a>
+
+</nav>
+
+<div class="dashboard">
+
+    <!-- HERO -->
+
+    <section class="welcome-card">
+
+        <span class="status-badge">
+            📋 TRANSACTION HISTORY
+        </span>
+
+        <h1>
+            Your Payment Activity
+        </h1>
+
+        <p>
+            Review your wallet activity, transfers,
+            deposits, and payment transactions.
+        </p>
+
+    </section>
+
+    <!-- SUMMARY -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h4>Total Transactions</h4>
+            <h2 id="totalTransactions">
+                0
+            </h2>
+        </div>
+
+        <div class="stat-card">
+            <h4>Total Activity</h4>
+            <h2 id="totalAmount">
+                ₱0
+            </h2>
+        </div>
+
+        <div class="stat-card">
+            <h4>Account Status</h4>
+            <h2>
+                Active
+            </h2>
+        </div>
+
+        <div class="stat-card">
+            <h4>Platform</h4>
+            <h2>
+                SurePay
+            </h2>
+        </div>
+
+    </section>
+
+    <!-- HISTORY -->
+
+    <div class="transaction-container">
+
+        <h2>
+            Recent Transactions
+        </h2>
+
+        <div id="history">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const email =
+localStorage.getItem("loggedInUser");
+
+if(!email){
+    window.location.href="index.html";
+}
+
+const user =
+JSON.parse(localStorage.getItem(email));
+
+let html = "";
+
+let totalAmount = 0;
+
+if(user.transactions.length === 0){
+
+html = `
+<div class="empty-card">
+
+    <h3>
+        No Transactions Yet
+    </h3>
+
+    <p>
+        Your future payments and transfers
+        will appear here.
+    </p>
+
+</div>
+`;
+
+}else{
+
+user.transactions
+.reverse()
+.forEach(t=>{
+
+totalAmount += Number(t.amount);
+
+let icon = "📄";
+
+if(t.type === "Cash In"){
+    icon = "💰";
+}
+
+if(t.type === "Send Money"){
+    icon = "💸";
+}
+
+html += `
+<div class="transaction-card">
+
+    <div>
+
+        <h3>
+            ${icon} ${t.type}
+        </h3>
+
+        <p>
+            ${t.date}
+        </p>
+
+        ${
+            t.receiver ?
+            `<small>To: ${t.receiver}</small>`
+            :
+            ""
+        }
+
+    </div>
+
+    <div class="transaction-amount">
+
+        ₱${Number(t.amount).toLocaleString()}
+
+    </div>
+
+</div>
+`;
+
+});
+
+}
+
+document.getElementById("history")
+.innerHTML = html;
+
+document.getElementById("totalTransactions")
+.textContent =
+user.transactions.length;
+
+document.getElementById("totalAmount")
+.textContent =
+"₱" +
+totalAmount.toLocaleString();
+
+</script>
+
+</body>
+</html>

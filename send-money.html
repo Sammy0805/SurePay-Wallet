@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Money | SurePay Wallet</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+
+    <div>
+        <h2>SurePay Wallet</h2>
+        <small>Digital Payment Platform</small>
+    </div>
+
+    <a href="dashboard.html" class="logout-btn">
+        Back
+    </a>
+
+</nav>
+
+<div class="dashboard">
+
+    <!-- HERO -->
+
+    <section class="welcome-card">
+
+        <span class="status-badge">
+            💸 MONEY TRANSFER
+        </span>
+
+        <h1>
+            Send Money Securely
+        </h1>
+
+        <p>
+            Transfer funds instantly between SurePay Wallet users
+            with secure and reliable digital payment technology.
+        </p>
+
+    </section>
+
+    <!-- SEND MONEY CARD -->
+
+    <div class="send-card">
+
+        <h2>
+            New Transfer
+        </h2>
+
+        <p class="send-subtitle">
+            Enter the recipient details and amount.
+        </p>
+
+        <input
+            type="text"
+            id="receiver"
+            placeholder="Recipient Name">
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="₱ Amount">
+
+        <div class="quick-amounts">
+
+            <button onclick="setAmount(100)">
+                ₱100
+            </button>
+
+            <button onclick="setAmount(500)">
+                ₱500
+            </button>
+
+            <button onclick="setAmount(1000)">
+                ₱1,000
+            </button>
+
+            <button onclick="setAmount(5000)">
+                ₱5,000
+            </button>
+
+        </div>
+
+        <button class="send-btn" onclick="sendMoney()">
+            Send Money
+        </button>
+
+    </div>
+
+    <!-- RECENT RECIPIENTS -->
+
+    <div class="services-card">
+
+        <h2>
+            Frequent Recipients
+        </h2>
+
+        <div class="recipient-grid">
+
+            <div class="recipient-item">
+                👤 Juan Dela Cruz
+            </div>
+
+            <div class="recipient-item">
+                👤 Maria Santos
+            </div>
+
+            <div class="recipient-item">
+                👤 SurePay Merchant
+            </div>
+
+            <div class="recipient-item">
+                👤 LGU Payments
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SECURITY INFO -->
+
+    <div class="services-card">
+
+        <h2>
+            Transfer Security
+        </h2>
+
+        <div class="service-grid">
+
+            <div class="service-item">
+                🔒 Encrypted Transactions
+            </div>
+
+            <div class="service-item">
+                ⚡ Instant Processing
+            </div>
+
+            <div class="service-item">
+                🛡 Fraud Protection
+            </div>
+
+            <div class="service-item">
+                📄 Transfer Records
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function setAmount(value){
+    document.getElementById("amount").value = value;
+}
+
+</script>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
